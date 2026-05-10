@@ -1,0 +1,42 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: reggie
+  elasticsearch:
+    rest:
+      uris: http://localhost:9200
+  datasource:
+    druid:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://localhost:3306/reggie?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: root
+      password: 0466948111Pyc-
+  redis:
+    host: localhost
+    port: 6379
+    password: 123456
+  cache:
+    redis:
+      time-to-live: 1800000 #设置缓存数据的过期时间
+mybatis-plus:
+  configuration:
+    #在映射实体或者属性时，将数据库中表名和字段名中的下划线去掉，按照驼峰命名法映射
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: ASSIGN_ID
+reggie:
+  path: /Users/sairuspan/Desktop/img/
+
+# ==========================================
+# RAG 智能问答配置
+# ==========================================
+rag:
+  llm:
+    api-key: sk-b6b0984f2f6144ceaf0fa8dc4621802b
+    base-url: https://api.deepseek.com/v1
+    model: deepseek-chat
+    max-tokens: 800
+    temperature: 0.7
